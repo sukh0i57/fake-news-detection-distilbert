@@ -1,0 +1,24 @@
+
+# ==================================================
+# NewsLens v1.0.0
+# Research and Benchmarking Dependencies
+# Python 3.12
+# ==================================================
+
+# Include production dependencies
+-r requirements.txt
+
+# System profiling and memory monitoring
+psutil==7.2.2
+
+# Performance visualization
+matplotlib==3.11.2
+
+# Application API benchmarking
+gradio-client==2.7.2
+
+# Numerical computation
+numpy==2.5.5
+
+# Data processing and analysis
+pandas==3.1.2

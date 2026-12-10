@@ -1,0 +1,54 @@
+{
+    "application": "NewsLens",
+    "version": "1.0.0",
+    "timestamp_utc": "2026-12-10T10:24:27.327044+00:00",
+    "configuration": {
+        "startup_runs": 3,
+        "startup_timeout_seconds": 120,
+        "offline_mode": true,
+        "device": "cpu"
+    },
+    "summary": {
+        "mean_startup_seconds": 22.0334,
+        "mean_first_request_ms": 1853.3232,
+        "mean_warm_request_ms": 1041.5844,
+        "mean_startup_rss_mib": 374.62,
+        "mean_loaded_rss_mib": 679.55,
+        "benchmark_passed": true
+    },
+    "runs": [
+        {
+            "run": 1,
+            "startup_seconds": 22.2419,
+            "first_request_ms": 1910.7803,
+            "warm_request_ms": 1053.919,
+            "startup_rss_mib": 374.09,
+            "after_prediction_rss_mib": 679.43,
+            "prediction_consistent": true,
+            "prediction_valid": true,
+            "shutdown_success": true
+        },
+        {
+            "run": 2,
+            "startup_seconds": 21.651,
+            "first_request_ms": 1849.8436,
+            "warm_request_ms": 1042.579,
+            "startup_rss_mib": 374.79,
+            "after_prediction_rss_mib": 678.95,
+            "prediction_consistent": true,
+            "prediction_valid": true,
+            "shutdown_success": true
+        },
+        {
+            "run": 3,
+            "startup_seconds": 22.2074,
+            "first_request_ms": 1799.3458,
+            "warm_request_ms": 1028.2552,
+            "startup_rss_mib": 374.97,
+            "after_prediction_rss_mib": 680.27,
+            "prediction_consistent": true,
+            "prediction_valid": true,
+            "shutdown_success": true
+        }
+    ]
+}

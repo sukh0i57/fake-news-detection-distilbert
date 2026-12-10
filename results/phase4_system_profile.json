@@ -1,0 +1,43 @@
+{
+    "application": {
+        "name": "NewsLens",
+        "version": "1.0.0"
+    },
+    "timestamp_utc": "2026-12-10T09:31:30.489762+00:00",
+    "operating_system": {
+        "system": "Windows",
+        "release": "11",
+        "architecture": "AMD64"
+    },
+    "processor": {
+        "description": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+        "physical_cores": 8,
+        "logical_cores": 16,
+        "current_frequency_mhz": 1990.0
+    },
+    "memory": {
+        "total_gib": 15.4,
+        "available_gib": 2.7,
+        "used_gib": 12.7,
+        "usage_percent": 82.5
+    },
+    "software": {
+        "python": "3.12.3",
+        "pytorch": "2.14.0+cpu",
+        "transformers": "5.17.0",
+        "gradio": "6.28.0",
+        "huggingface_hub": "1.33.0",
+        "psutil": "7.2.2"
+    },
+    "execution": {
+        "configured_device": "cpu",
+        "cuda_available": false,
+        "pytorch_cpu_threads": 8,
+        "pytorch_interop_threads": 8,
+        "python_executable": "C:\\Users\\USER\\fake-news-detection-distilbert\\.venv\\Scripts\\python.exe"
+    },
+    "model": {
+        "repository": "sukh0i57/fake-news-distilbert-robust",
+        "revision": "6626e323e169a390330e29e9033fc97a0f5bf7c8"
+    }
+}

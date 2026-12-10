@@ -1,0 +1,151 @@
+/* =========================================
+   NEWSLENS GLOBAL STYLES
+========================================= */
+
+.gradio-container {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    font-family: Inter, Arial, sans-serif;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    background: #151e2e;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.hero p {
+    color: #94a3b8;
+}
+
+.hero a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+.hero a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   RESEARCH METRIC CARDS
+========================================= */
+
+.metric-card {
+    background: #151e2e;
+    color: #f8fafc;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 100px;
+}
+
+.metric-card h2 {
+    color: #60a5fa;
+    font-size: 28px;
+    margin: 0;
+}
+
+.metric-card p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   APPLICATION PANELS
+========================================= */
+
+.application-panel {
+    border: 1px solid #64748b;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+#analyse-button {
+    background: #2563eb !important;
+    color: white !important;
+    border-radius: 8px;
+    font-weight: 600;
+    min-height: 46px;
+}
+
+#analyse-button:hover {
+    background: #1d4ed8 !important;
+}
+
+#clear-button {
+    border-radius: 8px;
+    min-height: 46px;
+}
+
+
+/* =========================================
+   WARNING PANEL
+========================================= */
+
+.warning-panel {
+    border-left: 4px solid #f59e0b;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.app-footer {
+    text-align: center;
+    color: #94a3b8;
+    padding: 24px;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 18px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .metric-card {
+        padding: 14px;
+    }
+
+    .metric-card h2 {
+        font-size: 22px;
+    }
+
+    .application-panel {
+        padding: 12px;
+    }
+}

@@ -1,0 +1,162 @@
+{
+    "application": "NewsLens",
+    "version": "1.0.0",
+    "timestamp_utc": "2026-12-10T09:34:31.142699+00:00",
+    "model": {
+        "repository": "sukh0i57/fake-news-distilbert-robust",
+        "revision": "6626e323e169a390330e29e9033fc97a0f5bf7c8",
+        "device": "cpu"
+    },
+    "benchmark_configuration": {
+        "warmup_runs": 5,
+        "measured_runs": 50,
+        "offline_mode": true,
+        "pytorch_cpu_threads": 8,
+        "pytorch_interop_threads": 8,
+        "concurrent_requests": 1,
+        "percentile_method": "nearest_rank",
+        "timed_function": "predict_news_safe"
+    },
+    "article": {
+        "text": "The government announced a new education policy following discussions with several education experts on Monday.",
+        "word_count": 15,
+        "original_tokens": 18,
+        "processed_tokens": 18,
+        "truncated": false
+    },
+    "latency_ms": {
+        "minimum": 107.6049,
+        "maximum": 157.1909,
+        "mean": 131.4851,
+        "median_p50": 132.5564,
+        "p95": 146.599,
+        "p99": 157.1909,
+        "standard_deviation": 10.5562
+    },
+    "throughput": {
+        "total_duration_seconds": 6.5773,
+        "predictions_per_second": 7.6019
+    },
+    "consistency": {
+        "reference_prediction": "REAL",
+        "reference_confidence": 0.7831083536148071,
+        "consistent_predictions": 50,
+        "total_predictions": 50,
+        "consistency_percent": 100.0,
+        "maximum_confidence_difference": 0.0,
+        "confidence_tolerance": 1e-06
+    },
+    "memory": {
+        "before_benchmark": {
+            "process_rss_mib": 602.01,
+            "peak_working_set_mib": 602.01,
+            "system_available_mib": 2231.75,
+            "system_memory_percent": 85.9
+        },
+        "after_benchmark": {
+            "process_rss_mib": 602.01,
+            "peak_working_set_mib": 602.01,
+            "system_available_mib": 2552.61,
+            "system_memory_percent": 83.8
+        },
+        "rss_change_mib": 0.0,
+        "samples": [
+            {
+                "completed_requests": 10,
+                "process_rss_mib": 602.01,
+                "peak_working_set_mib": 602.01,
+                "system_available_mib": 2228.83,
+                "system_memory_percent": 85.9
+            },
+            {
+                "completed_requests": 20,
+                "process_rss_mib": 602.01,
+                "peak_working_set_mib": 602.01,
+                "system_available_mib": 2231.15,
+                "system_memory_percent": 85.9
+            },
+            {
+                "completed_requests": 30,
+                "process_rss_mib": 602.01,
+                "peak_working_set_mib": 602.01,
+                "system_available_mib": 2157.9,
+                "system_memory_percent": 86.3
+            },
+            {
+                "completed_requests": 40,
+                "process_rss_mib": 602.01,
+                "peak_working_set_mib": 602.01,
+                "system_available_mib": 2541.88,
+                "system_memory_percent": 83.9
+            },
+            {
+                "completed_requests": 50,
+                "process_rss_mib": 602.01,
+                "peak_working_set_mib": 602.01,
+                "system_available_mib": 2552.61,
+                "system_memory_percent": 83.8
+            }
+        ]
+    },
+    "raw_measurements": {
+        "warmup_latencies_ms": [
+            140.756,
+            133.2567,
+            125.4115,
+            128.7613,
+            127.978
+        ],
+        "prediction_latencies_ms": [
+            134.4264,
+            134.0488,
+            132.4412,
+            136.3103,
+            132.6006,
+            136.5927,
+            118.1633,
+            113.9395,
+            119.9292,
+            129.7647,
+            121.9574,
+            130.979,
+            129.6899,
+            125.1515,
+            113.3435,
+            107.6049,
+            113.6054,
+            126.6138,
+            108.5568,
+            138.1363,
+            141.1442,
+            139.2779,
+            144.8428,
+            136.5288,
+            127.8799,
+            132.4698,
+            138.8505,
+            136.7394,
+            132.1404,
+            126.6582,
+            139.1105,
+            136.8189,
+            137.7469,
+            146.599,
+            147.9877,
+            141.192,
+            157.1909,
+            141.496,
+            123.24,
+            135.2218,
+            140.646,
+            136.6922,
+            132.5122,
+            131.1664,
+            131.5871,
+            134.396,
+            131.1774,
+            108.8343,
+            121.5892,
+            138.6652
+        ]
+    }
+}

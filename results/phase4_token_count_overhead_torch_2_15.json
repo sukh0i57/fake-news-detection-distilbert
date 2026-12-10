@@ -1,0 +1,57 @@
+{
+  "recorded_at": "2026-12-10",
+  "purpose": "Worst-case accepted-input exact token-count overhead after Torch 2.15.0+cpu upgrade",
+  "python": "3.12.3",
+  "torch": "2.15.0+cpu",
+  "max_characters": 100000,
+  "records": [
+    {
+      "case": "ascii_single_char_words",
+      "characters": 99999,
+      "tokens": 50002,
+      "timing_ms": {
+        "mean": 152.1606,
+        "max": 162.2477,
+        "samples": [
+          162.2477,
+          150.1864,
+          155.1352,
+          143.7206,
+          149.5131
+        ]
+      }
+    },
+    {
+      "case": "punctuation_dense",
+      "characters": 100000,
+      "tokens": 100002,
+      "timing_ms": {
+        "mean": 201.8113,
+        "max": 208.9159,
+        "samples": [
+          191.4199,
+          196.0618,
+          207.4938,
+          208.9159,
+          205.1652
+        ]
+      }
+    },
+    {
+      "case": "unicode_dense",
+      "characters": 100000,
+      "tokens": 100002,
+      "timing_ms": {
+        "mean": 203.9194,
+        "max": 206.5049,
+        "samples": [
+          206.4943,
+          203.175,
+          197.996,
+          206.5049,
+          205.427
+        ]
+      }
+    }
+  ]
+}

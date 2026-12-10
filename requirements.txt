@@ -1,8 +1,24 @@
-torch
-transformers
-scikit-learn
-pandas
-numpy
-matplotlib
-seaborn
-gradio
+# ==================================================
+# NewsLens v1.0.0
+# Production Dependencies
+# Python 3.12
+# ==================================================
+
+# CPU-only PyTorch package index
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# Deep learning framework
+torch==2.15.0+cpu
+
+# DistilBERT model and tokenization
+transformers==5.17.0
+
+# Web application interface
+gradio==6.33.0
+
+# Explicit security constraints for transitive runtime dependencies
+pillow==13.0.0
+filelock==4.3.0
+
+# Hugging Face model repository access
+huggingface_hub==1.33.0

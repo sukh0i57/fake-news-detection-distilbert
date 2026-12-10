@@ -44,3 +44,10 @@ checkpoint-*/
 
 # Local datasets and temporary results
 data/
+
+# Project virtual environment
+.venv/
+
+# Robust model checkpoints
+fake_news_distilbert_robust/
+models/fake_news_distilbert_robust/

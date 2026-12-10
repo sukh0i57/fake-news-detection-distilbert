@@ -1,0 +1,15 @@
+# NewsLens - Historical Training Dependencies
+# Intended for notebook-based research.
+# Exact historical versions are not yet verified.
+
+torch
+transformers
+numpy
+pandas
+scikit-learn
+scipy
+matplotlib
+seaborn
+tqdm
+ipython
+ipywidgets

@@ -1,0 +1,81 @@
+{
+    "application": "NewsLens",
+    "version": "1.0.0",
+    "timestamp_utc": "2026-12-10T09:32:16.906210+00:00",
+    "model": {
+        "repository": "sukh0i57/fake-news-distilbert-robust",
+        "revision": "6626e323e169a390330e29e9033fc97a0f5bf7c8",
+        "device": "cpu"
+    },
+    "timing_seconds": {
+        "module_import": 18.968782,
+        "model_loading": 1.334393,
+        "first_prediction": 0.267632,
+        "cached_model_retrieval": 4.2e-06
+    },
+    "memory_snapshots": {
+        "initial": {
+            "process_rss_mib": 17.11,
+            "process_vms_mib": 8.46,
+            "peak_working_set_mib": 17.11,
+            "system_available_mib": 3039.89,
+            "system_memory_percent": 80.7
+        },
+        "after_imports": {
+            "process_rss_mib": 300.03,
+            "process_vms_mib": 759.99,
+            "peak_working_set_mib": 300.03,
+            "system_available_mib": 3108.5,
+            "system_memory_percent": 80.3
+        },
+        "after_model_loading": {
+            "process_rss_mib": 575.12,
+            "process_vms_mib": 1065.27,
+            "peak_working_set_mib": 583.83,
+            "system_available_mib": 2849.71,
+            "system_memory_percent": 81.9
+        },
+        "after_first_prediction": {
+            "process_rss_mib": 599.42,
+            "process_vms_mib": 1059.18,
+            "peak_working_set_mib": 599.42,
+            "system_available_mib": 2844.99,
+            "system_memory_percent": 82.0
+        }
+    },
+    "memory_increase_mib": {
+        "module_imports": 282.92,
+        "model_loading": 275.09,
+        "first_prediction": 24.3,
+        "total": 582.31
+    },
+    "cache_verification": {
+        "same_tokenizer": true,
+        "same_model": true,
+        "hits": 2,
+        "misses": 1,
+        "current_size": 1
+    },
+    "prediction": {
+        "prediction": "REAL",
+        "predicted_class": 0,
+        "confidence": 0.7831083536148071,
+        "real_probability": 0.7831083536148071,
+        "fake_probability": 0.21689170598983765,
+        "original_token_count": 18,
+        "processed_token_count": 18,
+        "truncated": false,
+        "word_count": 15,
+        "ascii_ratio": 1.0,
+        "warnings": [
+            "This prediction is based on learned text patterns and is not independent fact-checking. Results should not be treated as proof that an article is factually true or false."
+        ]
+    },
+    "benchmark_conditions": {
+        "model_download_excluded": true,
+        "local_model_cache_expected": true,
+        "offline_mode": true,
+        "fresh_python_process": true,
+        "minimum_available_gib": 2.0
+    }
+}

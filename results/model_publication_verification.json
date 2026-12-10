@@ -1,0 +1,96 @@
+{
+    "project": "NewsLens",
+    "phase": 4,
+    "stage": "Model publication and verification",
+    "verification_timestamp": "2026-12-10T06:01:48.086781+00:00",
+    "status": "PASSED",
+    "model": {
+        "repository": "sukh0i57/fake-news-distilbert-robust",
+        "revision": "6626e323e169a390330e29e9033fc97a0f5bf7c8",
+        "architecture": "DistilBERT",
+        "parameters": 66955010,
+        "vocabulary_size": 30522,
+        "max_input_tokens": 256,
+        "label_mapping": {
+            "0": "REAL",
+            "1": "FAKE"
+        }
+    },
+    "file_integrity": {
+        "total_files": 4,
+        "verified_files": 4,
+        "all_files_verified": true,
+        "sha256_hashes": {
+            "model.safetensors": "d82688fdebd371a15f19299c28ecd59e29dd3e17fd7a0c51493c288bb4435248",
+            "config.json": "5823fa402c9827de03e3caa4ceed8159dc14342cbcec938586747b2c4a350f4d",
+            "tokenizer.json": "0d3aef594edd5f9b53e7f814277a9171dc70ff93eb66bda6e01f7aa53997d963",
+            "tokenizer_config.json": "e731cd915bceb73664cccc7245eca2d99bae2ba1ed539f07fce6fba9fe450968"
+        }
+    },
+    "public_access": {
+        "authentication_required": false,
+        "download_successful": true,
+        "model_loading_successful": true
+    },
+    "equivalence_testing": {
+        "total_tests": 5,
+        "passed_tests": 5,
+        "failed_tests": 0,
+        "maximum_probability_difference": 2.980232238769531e-07,
+        "absolute_tolerance": 1e-06,
+        "relative_tolerance": 1e-05,
+        "results": [
+            {
+                "test": "Education policy",
+                "passed": true,
+                "max_probability_difference": 2.980232238769531e-07,
+                "published_inference_time": 0.4292779290008184
+            },
+            {
+                "test": "Fabricated scientific claim",
+                "passed": true,
+                "max_probability_difference": 8.940696716308594e-08,
+                "published_inference_time": 0.2764301859988336
+            },
+            {
+                "test": "Scientific information",
+                "passed": true,
+                "max_probability_difference": 2.9802322387695312e-08,
+                "published_inference_time": 0.292519380000158
+            },
+            {
+                "test": "Technology news",
+                "passed": true,
+                "max_probability_difference": 1.1920928955078125e-07,
+                "published_inference_time": 0.268327178000618
+            },
+            {
+                "test": "Long article",
+                "passed": true,
+                "max_probability_difference": 1.1175870895385742e-08,
+                "published_inference_time": 0.2848307719996228
+            }
+        ]
+    },
+    "cpu_inference": {
+        "device": "cpu",
+        "average_seconds": 0.31027708900001016,
+        "median_seconds": 0.2848307719996228,
+        "minimum_seconds": 0.268327178000618,
+        "maximum_seconds": 0.4292779290008184,
+        "sample_size": 5
+    },
+    "environment": {
+        "python": "3.13.18",
+        "pytorch": "2.14.1+cu130",
+        "transformers": "5.24.1",
+        "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+    },
+    "limitations": [
+        "Prediction equivalence does not establish factual accuracy.",
+        "CPU inference timings are preliminary measurements.",
+        "Inference timings exclude tokenization and model loading.",
+        "Exact training provenance remains incompletely established.",
+        "The model is not an independent fact-checking system."
+    ]
+}

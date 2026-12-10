@@ -1,0 +1,897 @@
+{
+    "application": "NewsLens",
+    "version": "1.0.0",
+    "timestamp_utc": "2026-12-10T11:18:46.218555+00:00",
+    "model": {
+        "repository": "sukh0i57/fake-news-distilbert-robust",
+        "revision": "6626e323e169a390330e29e9033fc97a0f5bf7c8",
+        "architecture": "DistilBERT",
+        "parameters": 66955010,
+        "maximum_input_tokens": 256,
+        "device": "cpu"
+    },
+    "system_profile": {
+        "operating_system": {
+            "system": "Windows",
+            "release": "11",
+            "architecture": "AMD64"
+        },
+        "processor": {
+            "description": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+            "physical_cores": 8,
+            "logical_cores": 16,
+            "current_frequency_mhz": 1990.0
+        },
+        "memory": {
+            "total_gib": 15.4,
+            "available_gib": 2.7,
+            "used_gib": 12.7,
+            "usage_percent": 82.5
+        },
+        "software": {
+            "python": "3.12.3",
+            "pytorch": "2.14.0+cpu",
+            "transformers": "5.17.0",
+            "gradio": "6.28.0",
+            "huggingface_hub": "1.33.0",
+            "psutil": "7.2.2"
+        },
+        "execution": {
+            "configured_device": "cpu",
+            "cuda_available": false,
+            "pytorch_cpu_threads": 8,
+            "pytorch_interop_threads": 8
+        }
+    },
+    "functional_verification": {
+        "automated_tests": {
+            "passed": 44,
+            "total": 44,
+            "evidence": "Previously recorded local test execution"
+        },
+        "manual_ui_tests": {
+            "passed": 15,
+            "total": 15,
+            "evidence": "User-confirmed manual verification"
+        },
+        "stability_requests": {
+            "passed": 100,
+            "total": 100
+        },
+        "offline_verification": {
+            "passed": 11,
+            "total": 11,
+            "evidence": "User-confirmed manual verification"
+        },
+        "startup_experiments": {
+            "passed": 3,
+            "total": 3
+        },
+        "inference_consistency": {
+            "passed": 50,
+            "total": 50
+        },
+        "input_length_consistency": {
+            "passed": 140,
+            "total": 140
+        }
+    },
+    "model_loading": {
+        "timing_seconds": {
+            "module_import": 18.968782,
+            "model_loading": 1.334393,
+            "first_prediction": 0.267632,
+            "cached_model_retrieval": 4.2e-06
+        },
+        "memory_snapshots": {
+            "initial": {
+                "process_rss_mib": 17.11,
+                "process_vms_mib": 8.46,
+                "peak_working_set_mib": 17.11,
+                "system_available_mib": 3039.89,
+                "system_memory_percent": 80.7
+            },
+            "after_imports": {
+                "process_rss_mib": 300.03,
+                "process_vms_mib": 759.99,
+                "peak_working_set_mib": 300.03,
+                "system_available_mib": 3108.5,
+                "system_memory_percent": 80.3
+            },
+            "after_model_loading": {
+                "process_rss_mib": 575.12,
+                "process_vms_mib": 1065.27,
+                "peak_working_set_mib": 583.83,
+                "system_available_mib": 2849.71,
+                "system_memory_percent": 81.9
+            },
+            "after_first_prediction": {
+                "process_rss_mib": 599.42,
+                "process_vms_mib": 1059.18,
+                "peak_working_set_mib": 599.42,
+                "system_available_mib": 2844.99,
+                "system_memory_percent": 82.0
+            }
+        },
+        "memory_increase_mib": {
+            "module_imports": 282.92,
+            "model_loading": 275.09,
+            "first_prediction": 24.3,
+            "total": 582.31
+        },
+        "cache_verification": {
+            "same_tokenizer": true,
+            "same_model": true,
+            "hits": 2,
+            "misses": 1,
+            "current_size": 1
+        },
+        "benchmark_conditions": {
+            "model_download_excluded": true,
+            "local_model_cache_expected": true,
+            "offline_mode": true,
+            "fresh_python_process": true,
+            "minimum_available_gib": 2.0
+        }
+    },
+    "inference_performance": {
+        "measured_predictions": 50,
+        "mean_latency_ms": 131.4851,
+        "median_latency_ms": 132.5564,
+        "minimum_latency_ms": 107.6049,
+        "maximum_latency_ms": 157.1909,
+        "p95_latency_ms": 146.599,
+        "p99_latency_ms": 157.1909,
+        "standard_deviation_ms": 10.5562,
+        "total_duration_seconds": 6.5773,
+        "predictions_per_second": 7.6019,
+        "consistency": {
+            "reference_prediction": "REAL",
+            "reference_confidence": 0.7831083536148071,
+            "consistent_predictions": 50,
+            "total_predictions": 50,
+            "consistency_percent": 100.0,
+            "maximum_confidence_difference": 0.0,
+            "confidence_tolerance": 1e-06
+        },
+        "rss_change_mib": 0.0
+    },
+    "input_length": {
+        "configuration": {
+            "target_lengths": [
+                32,
+                64,
+                128,
+                256,
+                512,
+                1024,
+                2048
+            ],
+            "execution_order": [
+                64,
+                256,
+                512,
+                128,
+                2048,
+                32,
+                1024
+            ],
+            "random_seed": 42,
+            "warmup_runs_per_length": 3,
+            "measured_runs_per_length": 20,
+            "maximum_model_length": 256,
+            "padding_strategy": "max_length",
+            "offline_mode": true,
+            "pytorch_cpu_threads": 8,
+            "pytorch_interop_threads": 8,
+            "timed_function": "predict_news_safe",
+            "percentile_method": "nearest_rank"
+        },
+        "summary": {
+            "total_measured_predictions": 140,
+            "total_consistent_predictions": 140,
+            "consistency_percent": 100.0,
+            "initial_memory": {
+                "process_rss_mib": 575.41,
+                "peak_working_set_mib": 593.13,
+                "system_available_mib": 2679.15,
+                "system_memory_percent": 83.0
+            },
+            "final_memory": {
+                "process_rss_mib": 614.09,
+                "peak_working_set_mib": 625.11,
+                "system_available_mib": 2610.7,
+                "system_memory_percent": 83.4
+            },
+            "rss_change_mib": 38.68
+        },
+        "results": [
+            {
+                "target_tokens": 32,
+                "actual_tokens": 32,
+                "word_count": 29,
+                "character_count": 215,
+                "processed_tokens": 32,
+                "tensor_length": 256,
+                "padding_tokens": 224,
+                "truncated": false,
+                "prediction": "REAL",
+                "confidence": 0.6883156895637512,
+                "consistent_predictions": 20,
+                "measured_runs": 20,
+                "latency_ms": {
+                    "minimum": 133.7815,
+                    "maximum": 145.9201,
+                    "mean": 136.1371,
+                    "median": 135.262,
+                    "p95": 142.7382,
+                    "standard_deviation": 2.9983
+                },
+                "memory": {
+                    "before": {
+                        "process_rss_mib": 608.81,
+                        "peak_working_set_mib": 625.11,
+                        "system_available_mib": 2601.24,
+                        "system_memory_percent": 83.5
+                    },
+                    "after": {
+                        "process_rss_mib": 608.81,
+                        "peak_working_set_mib": 625.11,
+                        "system_available_mib": 2613.6,
+                        "system_memory_percent": 83.4
+                    },
+                    "rss_change_mib": 0.0
+                },
+                "raw_latencies_ms": [
+                    145.9201,
+                    142.7382,
+                    136.633,
+                    135.6985,
+                    137.3785,
+                    135.4087,
+                    136.1189,
+                    134.4294,
+                    136.4948,
+                    135.1154,
+                    135.7284,
+                    134.4768,
+                    133.7815,
+                    133.9429,
+                    134.7145,
+                    134.1689,
+                    134.7211,
+                    134.745,
+                    135.6297,
+                    134.8975
+                ]
+            },
+            {
+                "target_tokens": 64,
+                "actual_tokens": 64,
+                "word_count": 59,
+                "character_count": 439,
+                "processed_tokens": 64,
+                "tensor_length": 256,
+                "padding_tokens": 192,
+                "truncated": false,
+                "prediction": "REAL",
+                "confidence": 0.5159014463424683,
+                "consistent_predictions": 20,
+                "measured_runs": 20,
+                "latency_ms": {
+                    "minimum": 111.6933,
+                    "maximum": 134.9787,
+                    "mean": 127.8124,
+                    "median": 130.4383,
+                    "p95": 133.5023,
+                    "standard_deviation": 6.728
+                },
+                "memory": {
+                    "before": {
+                        "process_rss_mib": 601.93,
+                        "peak_working_set_mib": 601.93,
+                        "system_available_mib": 2667.36,
+                        "system_memory_percent": 83.1
+                    },
+                    "after": {
+                        "process_rss_mib": 601.93,
+                        "peak_working_set_mib": 601.93,
+                        "system_available_mib": 2672.23,
+                        "system_memory_percent": 83.1
+                    },
+                    "rss_change_mib": 0.0
+                },
+                "raw_latencies_ms": [
+                    133.5023,
+                    131.246,
+                    133.3389,
+                    130.428,
+                    132.9185,
+                    134.9787,
+                    125.8791,
+                    128.9082,
+                    128.477,
+                    111.6933,
+                    131.2842,
+                    131.8662,
+                    125.3694,
+                    121.5349,
+                    130.4486,
+                    131.9859,
+                    112.6447,
+                    130.4054,
+                    131.0365,
+                    118.3016
+                ]
+            },
+            {
+                "target_tokens": 128,
+                "actual_tokens": 128,
+                "word_count": 119,
+                "character_count": 887,
+                "processed_tokens": 128,
+                "tensor_length": 256,
+                "padding_tokens": 128,
+                "truncated": false,
+                "prediction": "FAKE",
+                "confidence": 0.5892643332481384,
+                "consistent_predictions": 20,
+                "measured_runs": 20,
+                "latency_ms": {
+                    "minimum": 136.1922,
+                    "maximum": 155.3112,
+                    "mean": 141.1705,
+                    "median": 139.2524,
+                    "p95": 154.4289,
+                    "standard_deviation": 5.7827
+                },
+                "memory": {
+                    "before": {
+                        "process_rss_mib": 607.46,
+                        "peak_working_set_mib": 609.93,
+                        "system_available_mib": 2602.11,
+                        "system_memory_percent": 83.5
+                    },
+                    "after": {
+                        "process_rss_mib": 607.46,
+                        "peak_working_set_mib": 609.93,
+                        "system_available_mib": 2611.29,
+                        "system_memory_percent": 83.4
+                    },
+                    "rss_change_mib": 0.0
+                },
+                "raw_latencies_ms": [
+                    141.056,
+                    143.0747,
+                    142.3001,
+                    150.9878,
+                    154.4289,
+                    155.3112,
+                    142.268,
+                    140.3112,
+                    140.0376,
+                    138.9528,
+                    137.9847,
+                    139.1789,
+                    138.6847,
+                    136.5011,
+                    136.5709,
+                    139.326,
+                    136.8072,
+                    136.1922,
+                    136.5551,
+                    136.8817
+                ]
+            },
+            {
+                "target_tokens": 256,
+                "actual_tokens": 256,
+                "word_count": 239,
+                "character_count": 1783,
+                "processed_tokens": 256,
+                "tensor_length": 256,
+                "padding_tokens": 0,
+                "truncated": false,
+                "prediction": "FAKE",
+                "confidence": 0.6235241293907166,
+                "consistent_predictions": 20,
+                "measured_runs": 20,
+                "latency_ms": {
+                    "minimum": 110.775,
+                    "maximum": 138.8981,
+                    "mean": 131.1303,
+                    "median": 132.9709,
+                    "p95": 137.6389,
+                    "standard_deviation": 7.1554
+                },
+                "memory": {
+                    "before": {
+                        "process_rss_mib": 605.25,
+                        "peak_working_set_mib": 605.25,
+                        "system_available_mib": 2671.05,
+                        "system_memory_percent": 83.1
+                    },
+                    "after": {
+                        "process_rss_mib": 605.25,
+                        "peak_working_set_mib": 605.25,
+                        "system_available_mib": 2662.18,
+                        "system_memory_percent": 83.1
+                    },
+                    "rss_change_mib": 0.0
+                },
+                "raw_latencies_ms": [
+                    130.1705,
+                    129.6632,
+                    129.8674,
+                    131.1064,
+                    134.1437,
+                    135.1798,
+                    130.9209,
+                    110.775,
+                    123.7577,
+                    129.7092,
+                    135.7793,
+                    115.4698,
+                    134.4459,
+                    133.2536,
+                    138.8981,
+                    137.6389,
+                    137.2885,
+                    136.4185,
+                    132.6882,
+                    135.4314
+                ]
+            },
+            {
+                "target_tokens": 512,
+                "actual_tokens": 512,
+                "word_count": 479,
+                "character_count": 3575,
+                "processed_tokens": 256,
+                "tensor_length": 256,
+                "padding_tokens": 0,
+                "truncated": true,
+                "prediction": "FAKE",
+                "confidence": 0.6235241293907166,
+                "consistent_predictions": 20,
+                "measured_runs": 20,
+                "latency_ms": {
+                    "minimum": 108.1565,
+                    "maximum": 191.2773,
+                    "mean": 150.293,
+                    "median": 150.4322,
+                    "p95": 173.5396,
+                    "standard_deviation": 16.7283
+                },
+                "memory": {
+                    "before": {
+                        "process_rss_mib": 608.14,
+                        "peak_working_set_mib": 609.93,
+                        "system_available_mib": 2698.05,
+                        "system_memory_percent": 82.9
+                    },
+                    "after": {
+                        "process_rss_mib": 607.15,
+                        "peak_working_set_mib": 609.93,
+                        "system_available_mib": 2606.65,
+                        "system_memory_percent": 83.5
+                    },
+                    "rss_change_mib": -0.99
+                },
+                "raw_latencies_ms": [
+                    140.1577,
+                    108.1565,
+                    129.7511,
+                    133.2286,
+                    150.4378,
+                    168.2956,
+                    151.7505,
+                    149.73,
+                    147.7059,
+                    145.513,
+                    147.6723,
+                    191.2773,
+                    152.7445,
+                    157.3332,
+                    154.7034,
+                    173.5396,
+                    157.0666,
+                    150.694,
+                    150.4267,
+                    145.6764
+                ]
+            },
+            {
+                "target_tokens": 1024,
+                "actual_tokens": 1024,
+                "word_count": 959,
+                "character_count": 7159,
+                "processed_tokens": 256,
+                "tensor_length": 256,
+                "padding_tokens": 0,
+                "truncated": true,
+                "prediction": "FAKE",
+                "confidence": 0.6235241293907166,
+                "consistent_predictions": 20,
+                "measured_runs": 20,
+                "latency_ms": {
+                    "minimum": 144.5023,
+                    "maximum": 152.4087,
+                    "mean": 148.4202,
+                    "median": 148.1835,
+                    "p95": 151.6864,
+                    "standard_deviation": 2.031
+                },
+                "memory": {
+                    "before": {
+                        "process_rss_mib": 614.07,
+                        "peak_working_set_mib": 625.11,
+                        "system_available_mib": 2604.04,
+                        "system_memory_percent": 83.5
+                    },
+                    "after": {
+                        "process_rss_mib": 614.09,
+                        "peak_working_set_mib": 625.11,
+                        "system_available_mib": 2610.73,
+                        "system_memory_percent": 83.4
+                    },
+                    "rss_change_mib": 0.02
+                },
+                "raw_latencies_ms": [
+                    147.2017,
+                    150.1902,
+                    147.0546,
+                    148.1949,
+                    149.6075,
+                    147.9363,
+                    148.6566,
+                    148.5018,
+                    147.1991,
+                    150.0081,
+                    152.4087,
+                    150.4529,
+                    146.5166,
+                    148.172,
+                    147.913,
+                    145.4427,
+                    146.4751,
+                    144.5023,
+                    150.2827,
+                    151.6864
+                ]
+            },
+            {
+                "target_tokens": 2048,
+                "actual_tokens": 2048,
+                "word_count": 1919,
+                "character_count": 14327,
+                "processed_tokens": 256,
+                "tensor_length": 256,
+                "padding_tokens": 0,
+                "truncated": true,
+                "prediction": "FAKE",
+                "confidence": 0.6235241293907166,
+                "consistent_predictions": 20,
+                "measured_runs": 20,
+                "latency_ms": {
+                    "minimum": 158.3004,
+                    "maximum": 167.2022,
+                    "mean": 163.2126,
+                    "median": 163.2814,
+                    "p95": 167.1957,
+                    "standard_deviation": 2.3671
+                },
+                "memory": {
+                    "before": {
+                        "process_rss_mib": 606.48,
+                        "peak_working_set_mib": 625.11,
+                        "system_available_mib": 2611.28,
+                        "system_memory_percent": 83.4
+                    },
+                    "after": {
+                        "process_rss_mib": 608.81,
+                        "peak_working_set_mib": 625.11,
+                        "system_available_mib": 2604.98,
+                        "system_memory_percent": 83.5
+                    },
+                    "rss_change_mib": 2.33
+                },
+                "raw_latencies_ms": [
+                    165.5167,
+                    164.9563,
+                    167.1957,
+                    164.5329,
+                    164.4598,
+                    162.8086,
+                    160.3753,
+                    161.7395,
+                    163.2507,
+                    167.2022,
+                    158.6787,
+                    163.3383,
+                    163.312,
+                    161.4269,
+                    164.4925,
+                    162.723,
+                    162.4515,
+                    162.8186,
+                    158.3004,
+                    164.6727
+                ]
+            }
+        ]
+    },
+    "stability": {
+        "summary": {
+            "completed": true,
+            "attempted_requests": 100,
+            "passed_requests": 100,
+            "failed_requests": 0,
+            "accepted_requests": 80,
+            "rejected_requests": 20,
+            "unexpected_errors": 0,
+            "success_rate_percent": 100.0,
+            "total_duration_seconds": 11.0937,
+            "requests_per_second": 9.0141,
+            "benchmark_passed": true
+        },
+        "category_results": {
+            "long": {
+                "total": 20,
+                "passed": 20,
+                "failed": 0
+            },
+            "non_english": {
+                "total": 5,
+                "passed": 5,
+                "failed": 0
+            },
+            "standard": {
+                "total": 30,
+                "passed": 30,
+                "failed": 0
+            },
+            "html": {
+                "total": 15,
+                "passed": 15,
+                "failed": 0
+            },
+            "headline": {
+                "total": 15,
+                "passed": 15,
+                "failed": 0
+            },
+            "empty": {
+                "total": 5,
+                "passed": 5,
+                "failed": 0
+            },
+            "numeric": {
+                "total": 5,
+                "passed": 5,
+                "failed": 0
+            },
+            "short": {
+                "total": 5,
+                "passed": 5,
+                "failed": 0
+            }
+        },
+        "latency": {
+            "expected_valid_requests": {
+                "count": 80,
+                "minimum_ms": 110.9984,
+                "maximum_ms": 195.3654,
+                "mean_ms": 138.4115,
+                "median_ms": 138.0273,
+                "p95_ms": 161.6464
+            },
+            "expected_invalid_requests": {
+                "count": 20,
+                "minimum_ms": 0.0036,
+                "maximum_ms": 11.8946,
+                "mean_ms": 0.6299,
+                "median_ms": 0.0399,
+                "p95_ms": 0.0762
+            }
+        },
+        "memory": {
+            "initial": {
+                "rss_mib": 602.6,
+                "peak_working_set_mib": 602.6,
+                "available_system_mib": 2619.38,
+                "system_memory_percent": 83.4
+            },
+            "final": {
+                "rss_mib": 602.79,
+                "peak_working_set_mib": 603.39,
+                "available_system_mib": 2588.8,
+                "system_memory_percent": 83.6
+            },
+            "rss_change_mib": 0.19,
+            "samples": [
+                {
+                    "completed_requests": 0,
+                    "rss_mib": 602.6,
+                    "peak_working_set_mib": 602.6,
+                    "available_system_mib": 2619.38,
+                    "system_memory_percent": 83.4
+                },
+                {
+                    "completed_requests": 10,
+                    "rss_mib": 603.39,
+                    "peak_working_set_mib": 603.39,
+                    "available_system_mib": 2622.94,
+                    "system_memory_percent": 83.4
+                },
+                {
+                    "completed_requests": 20,
+                    "rss_mib": 602.75,
+                    "peak_working_set_mib": 603.39,
+                    "available_system_mib": 2604.14,
+                    "system_memory_percent": 83.5
+                },
+                {
+                    "completed_requests": 30,
+                    "rss_mib": 602.78,
+                    "peak_working_set_mib": 603.39,
+                    "available_system_mib": 2583.84,
+                    "system_memory_percent": 83.6
+                },
+                {
+                    "completed_requests": 40,
+                    "rss_mib": 602.78,
+                    "peak_working_set_mib": 603.39,
+                    "available_system_mib": 2565.21,
+                    "system_memory_percent": 83.7
+                },
+                {
+                    "completed_requests": 50,
+                    "rss_mib": 602.78,
+                    "peak_working_set_mib": 603.39,
+                    "available_system_mib": 2544.73,
+                    "system_memory_percent": 83.9
+                },
+                {
+                    "completed_requests": 60,
+                    "rss_mib": 602.78,
+                    "peak_working_set_mib": 603.39,
+                    "available_system_mib": 2521.3,
+                    "system_memory_percent": 84.0
+                },
+                {
+                    "completed_requests": 70,
+                    "rss_mib": 602.78,
+                    "peak_working_set_mib": 603.39,
+                    "available_system_mib": 2578.59,
+                    "system_memory_percent": 83.7
+                },
+                {
+                    "completed_requests": 80,
+                    "rss_mib": 602.78,
+                    "peak_working_set_mib": 603.39,
+                    "available_system_mib": 2592.01,
+                    "system_memory_percent": 83.6
+                },
+                {
+                    "completed_requests": 90,
+                    "rss_mib": 602.78,
+                    "peak_working_set_mib": 603.39,
+                    "available_system_mib": 2598.0,
+                    "system_memory_percent": 83.5
+                },
+                {
+                    "completed_requests": 100,
+                    "rss_mib": 602.79,
+                    "peak_working_set_mib": 603.39,
+                    "available_system_mib": 2588.8,
+                    "system_memory_percent": 83.6
+                }
+            ]
+        },
+        "cache": {
+            "hits_during_benchmark": 80,
+            "misses_during_benchmark": 0,
+            "current_size": 1
+        }
+    },
+    "offline_verification": {
+        "status": "PASSED",
+        "passed_tasks": 11,
+        "verification_tasks": 11,
+        "verification_method": "Manual end-to-end testing",
+        "evidence": "User-confirmed manual verification"
+    },
+    "application_startup": {
+        "mean_startup_seconds": 22.0334,
+        "mean_first_request_ms": 1853.3232,
+        "mean_warm_request_ms": 1041.5844,
+        "mean_startup_rss_mib": 374.62,
+        "mean_loaded_rss_mib": 679.55,
+        "benchmark_passed": true,
+        "runs": [
+            {
+                "run": 1,
+                "startup_seconds": 22.2419,
+                "first_request_ms": 1910.7803,
+                "warm_request_ms": 1053.919,
+                "startup_rss_mib": 374.09,
+                "after_prediction_rss_mib": 679.43,
+                "prediction_consistent": true,
+                "prediction_valid": true,
+                "shutdown_success": true
+            },
+            {
+                "run": 2,
+                "startup_seconds": 21.651,
+                "first_request_ms": 1849.8436,
+                "warm_request_ms": 1042.579,
+                "startup_rss_mib": 374.79,
+                "after_prediction_rss_mib": 678.95,
+                "prediction_consistent": true,
+                "prediction_valid": true,
+                "shutdown_success": true
+            },
+            {
+                "run": 3,
+                "startup_seconds": 22.2074,
+                "first_request_ms": 1799.3458,
+                "warm_request_ms": 1028.2552,
+                "startup_rss_mib": 374.97,
+                "after_prediction_rss_mib": 680.27,
+                "prediction_consistent": true,
+                "prediction_valid": true,
+                "shutdown_success": true
+            }
+        ],
+        "warm_request_latency_reduction_percent": 43.7991,
+        "observed_first_to_warm_speed_ratio": 1.7793,
+        "additional_observed_rss_mib": 304.93,
+        "memory_measurement_method": "Aggregate process-tree RSS"
+    },
+    "external_evaluation": {
+        "dataset": "WELFake",
+        "exact_non_overlap_samples": 27196,
+        "accuracy": 0.6535,
+        "weighted_f1": 0.6153,
+        "real_class_recall": 0.3384,
+        "fake_class_recall": 0.9692,
+        "evidence": "Previously recorded Phase 2 external evaluation"
+    },
+    "source_reports": {
+        "system": "phase4_system_profile.json",
+        "loading": "phase4_model_loading_benchmark.json",
+        "inference": "phase4_inference_latency_benchmark.json",
+        "length": "phase4_input_length_benchmark.json",
+        "stability": "phase4_stability_benchmark.json",
+        "offline": "phase4_offline_verification.json",
+        "startup": "phase4_startup_benchmark.json"
+    },
+    "generated_graphs": [
+        "phase4_inference_latency.png",
+        "phase4_input_length.png",
+        "phase4_stability_memory.png",
+        "phase4_startup_time.png",
+        "phase4_api_latency.png",
+        "phase4_memory_comparison.png"
+    ],
+    "limitations": [
+        "All performance experiments were conducted on a local CPU.",
+        "Requests were sequential, not concurrent.",
+        "Input length experiments used synthetic repeated text.",
+        "The model uses fixed padding to 256 tokens.",
+        "Articles exceeding 256 tokens are truncated.",
+        "The stability benchmark was short-duration.",
+        "Short-term memory stability does not prove absence of memory leaks.",
+        "Offline operation requires previously downloaded model files and dependencies.",
+        "Application startup measurements exclude browser rendering.",
+        "Startup memory represents aggregate process-tree RSS.",
+        "Shared memory pages may be counted more than once.",
+        "Startup shutdown verification primarily monitors the launched process.",
+        "Three startup experiments are insufficient to characterize all startup variability.",
+        "Local API performance does not establish public deployment performance.",
+        "Functional test success does not establish factual classification accuracy.",
+        "External evaluation labels are not independently fact-checked.",
+        "Exact checkpoint training provenance remains unresolved."
+    ]
+}
